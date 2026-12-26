@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma Todo List</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">Projet TypeScript pour débuter</p>
+        <h1>Ma Todo List</h1>
+        <p class="subtitle">
+          Un petit carnet numérique : tu écris une tâche, le serveur la range
+          dans SQLite, et la page te la remontre.
+        </p>
+      </header>
+
+      <!-- Écran 1 : inscription / connexion -->
+      <section id="auth-panel" class="card">
+        <h2 id="auth-title">Connexion</h2>
+        <form id="auth-form">
+          <label>
+            Email
+            <input id="auth-email" type="email" required autocomplete="username" />
+          </label>
+          <label>
+            Mot de passe
+            <input
+              id="auth-password"
+              type="password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+            />
+          </label>
+          <p id="auth-error" class="error" hidden></p>
+          <div class="row">
+            <button type="submit" id="auth-submit">Se connecter</button>
+            <button type="button" id="auth-toggle" class="ghost">
+              Créer un compte
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Écran 2 : l'application, visible seulement une fois connecté -->
+      <section id="app-panel" hidden>
+        <div class="toolbar card">
+          <p>Connecté en tant que <strong id="user-email"></strong></p>
+          <button type="button" id="logout-button" class="ghost">Se déconnecter</button>
+        </div>
+
+        <section class="card">
+          <h2 id="form-title">Nouvelle tâche</h2>
+          <form id="todo-form">
+            <input type="hidden" id="todo-id" />
+            <label>
+              Titre
+              <input id="todo-title" required />
+            </label>
+            <label>
+              Description
+              <textarea id="todo-description" rows="3"></textarea>
+            </label>
+            <label>
+              Date d'échéance
+              <input id="todo-due" type="datetime-local" />
+            </label>
+            <label>
+              Catégorie (une seule)
+              <select id="todo-category">
+                <option value="">Sans catégorie</option>
+              </select>
+            </label>
+            <label>
+              Nouvelle catégorie (optionnel)
+              <input id="todo-new-category" placeholder="Ex. Travail" />
+            </label>
+            <label>
+              Tags (séparés par des virgules)
+              <input id="todo-tags" placeholder="urgent, appel" />
+            </label>
+            <div class="row">
+              <button type="submit" id="todo-submit">Ajouter</button>
+              <button type="button" id="todo-cancel" class="ghost" hidden>
+                Annuler la modification
+              </button>
+            </div>
+            <p id="todo-error" class="error" hidden></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Rappels</h2>
+          <p class="hint">
+            Les tâches en retard ou dues dans les 24 heures apparaissent ici.
+            Le navigateur peut aussi afficher une notification.
+          </p>
+          <button type="button" id="notify-button" class="ghost">
+            Autoriser les notifications
+          </button>
+          <div id="reminders"></div>
+        </section>
+
+        <section class="card">
+          <h2>Recherche et filtres</h2>
+          <div class="filters">
+            <label>
+              Recherche (titre, description, tags, catégorie)
+              <input id="search-input" placeholder="Ex. réunion" />
+            </label>
+            <label>
+              Filtrer par tag
+              <select id="filter-tag">
+                <option value="">Tous les tags</option>
+              </select>
+            </label>
+            <label>
+              Filtrer par catégorie
+              <select id="filter-category">
+                <option value="">Toutes les catégories</option>
+                <option value="none">Sans catégorie</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section id="todo-groups"></section>
+      </section>
+    </main>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
